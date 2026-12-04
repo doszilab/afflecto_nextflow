@@ -15,7 +15,7 @@ TSV_EXT = ".tsv"
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(
-        description="Discover AFFlecto input structures and optional region TSV files."
+        description="Discover AFflecto input structures and optional region TSV files."
     )
     ap.add_argument("--input-dir", required=True, help="Directory containing PDB/CIF/mmCIF/ENT files and optional TSV files.")
     ap.add_argument("--region-mode", required=True, choices=["auto", "tsv"], help="auto = classify regions; tsv = use provided TSV regions.")
@@ -56,7 +56,7 @@ def write_summary(summary: dict, summary_path: Path) -> None:
 
 
 def print_report(summary: dict) -> None:
-    print("\nAFFlecto input discovery")
+    print("\nAFflecto input discovery")
     print("------------------------")
     print(f"Input directory: {summary['input_dir']}")
     print(f"Region mode: {summary['region_mode']}")

@@ -17,7 +17,7 @@ from region_tsv import InputError, parse_regions_tsv
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Prepare AFFlecto region TSV in auto or TSV mode.")
+    ap = argparse.ArgumentParser(description="Prepare AFflecto region TSV in auto or TSV mode.")
 
     ap.add_argument("--accession", required=True)
     ap.add_argument("--structure", required=True)

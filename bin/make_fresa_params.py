@@ -11,7 +11,7 @@ from region_tsv import parse_regions_tsv
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Create FReSa/AFFlecto parameter file from structure + region TSV.")
+    ap = argparse.ArgumentParser(description="Create FReSa/AFflecto parameter file from structure + region TSV.")
 
     ap.add_argument("--accession", required=True)
     ap.add_argument("--structure", required=True)
@@ -38,7 +38,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--down-helix", type=int, default=8)
 
     ap.add_argument("--check-chains", default="false")
-    ap.add_argument("--place-sidechains", default="false")
+    ap.add_argument("--place-sidechains", default="false", choices=["true", "false"])
     ap.add_argument("--cb-for-globular", default="true")
 
     ap.add_argument("--use-TRS", default="true", choices=["true", "false"])
@@ -164,6 +164,7 @@ def main() -> None:
         "n_regions": len(classes),
         "n_trs": len(trs),
         "use_TRS": args.use_TRS,
+        "place_sidechains": args.place_sidechains == "true",
         "n_trs_written_to_params": len(trs_for_params),
     }
 

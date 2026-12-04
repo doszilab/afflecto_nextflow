@@ -297,7 +297,8 @@ process MAKE_FRESA_PARAMS {
       --db-srs ${shellArg(params.db_srs)} \
       --n-conformers ${params.n_conformers} \
       --fresa-threads ${params.fresa_threads} \
-      --use-TRS ${params.use_TRS}
+      --use-TRS ${params.use_TRS} \
+      --place-sidechains ${params.place_sidechains}
     """
 }
 
@@ -336,7 +337,8 @@ process RUN_FRESA {
       --db-srs ${shellArg(params.db_srs)} \
       --n-conformers ${params.n_conformers} \
       --fresa-threads ${params.fresa_threads} \
-      --use-TRS ${params.use_TRS}
+      --use-TRS ${params.use_TRS} \
+      --place-sidechains ${params.place_sidechains}
 
     cp ${shellArg(regions_tsv)} ${shellArg("${run_dir}/${accession}.tsv")}
     cp ${shellArg(region_meta)} ${shellArg("${run_dir}/${accession}.region_meta.json")}
@@ -385,7 +387,7 @@ workflow {
         error "Invalid --region_mode '${params.region_mode}'. Use: auto or tsv"
     }
 
-    ['use_TRS', 'use_apptainer'].each { name ->
+    ['use_TRS', 'use_apptainer', 'place_sidechains'].each { name ->
         if (!(params[name]?.toString() in ['true', 'false'])) {
             error "--${name} must be true or false"
         }

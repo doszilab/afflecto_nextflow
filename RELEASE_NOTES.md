@@ -1,4 +1,10 @@
-# AFFlecto-Nextflow v0.2.0
+# AFflecto Nextflow updates
+
+## Unreleased
+
+- Enable explicit FReSa sidechain placement with `--place_sidechains true`. The default is `false`.
+
+## v0.2.0
 
 Changes since v0.1.3 for local Linux workstation users:
 

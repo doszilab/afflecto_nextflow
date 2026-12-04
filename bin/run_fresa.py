@@ -14,7 +14,7 @@ from pathlib import Path
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Run FReSa/AFFlecto container from a params file.")
+    ap = argparse.ArgumentParser(description="Run FReSa/AFflecto container from a params file.")
 
     ap.add_argument("--accession", required=True)
     ap.add_argument("--params-file", required=True)

@@ -3,7 +3,7 @@ From: ubuntu:22.04
 
 %labels
     Author Matyas Pajkos
-    Description AFFlecto preprocessing container with Python, Biopython, NumPy, DSSP/mkdssp
+    Description AFflecto preprocessing container with Python, Biopython, NumPy, DSSP/mkdssp
 
 %environment
     export LC_ALL=C

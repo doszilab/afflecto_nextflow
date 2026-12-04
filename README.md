@@ -1,4 +1,4 @@
-# AFFlecto-Nextflow
+# AFflecto-Nextflow
 
 Automated Nextflow workflow for generating conformational ensembles of intrinsically disordered proteins from AlphaFold structures.
 
@@ -17,11 +17,11 @@ New users can follow [Installation](#installation), then [run the bundled exampl
 
 # Overview
 
-AFFlecto-Nextflow processes one or multiple AlphaFold protein structures (`.pdb`, `.cif`, `.mmcif`) and generates conformational ensembles using the AFFlecto/FReSa framework.
+AFflecto-Nextflow processes one or multiple AlphaFold protein structures (`.pdb`, `.cif`, `.mmcif`) and generates conformational ensembles using the AFflecto/FReSa framework.
 
 # Sampling strategy
 
-AFFlecto uses two complementary conformational sampling strategies to generate realistic ensembles of intrinsically disordered proteins. The single-residue-based sampling (SRS) strategy generates conformations independently for each residue, while the three-residue-based sampling (TRS) strategy incorporates local sequence and structural context, making it particularly suitable for partially structured or conditionally folded regions. In AlphaFold structures, such partially structured regions are identified as secondary structural elements with limited tertiary contacts, and are automatically sampled using the TRS strategy to preserve their local structural preferences during ensemble generation. The TRS sampling strategy can be disabled using `--use_TRS false`, in which case all flexible regions, including partially structured regions, are sampled exclusively using the SRS strategy.
+AFflecto uses two complementary conformational sampling strategies to generate realistic ensembles of intrinsically disordered proteins. The single-residue-based sampling (SRS) strategy generates conformations independently for each residue, while the three-residue-based sampling (TRS) strategy incorporates local sequence and structural context, making it particularly suitable for partially structured or conditionally folded regions. In AlphaFold structures, such partially structured regions are identified as secondary structural elements with limited tertiary contacts, and are automatically sampled using the TRS strategy to preserve their local structural preferences during ensemble generation. The TRS sampling strategy can be disabled using `--use_TRS false`, in which case all flexible regions, including partially structured regions, are sampled exclusively using the SRS strategy.
 
 
 Two execution modes are supported:
@@ -151,7 +151,7 @@ For your own data, point `--input_dir` at a directory containing your structures
 
 # 1. Standard mode: automatic region classification
 
-In the standard mode, the user only provides a directory containing input structure files. AFFlecto automatically identifies and classifies disordered regions, and launches ensemble generation.
+In the standard mode, the user only provides a directory containing input structure files. AFflecto automatically identifies and classifies disordered regions, and launches ensemble generation.
 
 Run the protein from the input preparation step:
 
@@ -174,7 +174,7 @@ This mode:
 
 # 2. TSV mode: user-provided region classification
 
-In TSV mode, the user provides precomputed region classification files. In this case, AFFlecto skips the automatic region classification step and directly launches ensemble generation.
+In TSV mode, the user provides precomputed region classification files. In this case, AFflecto skips the automatic region classification step and directly launches ensemble generation.
 
 Run both bundled structure/annotation pairs:
 
@@ -194,6 +194,13 @@ This mode:
 - runs ensemble generation
 
 ---
+
+The `test` and `test_tsv` profiles run the bundled examples in automatic and TSV mode respectively, requesting five conformers and two threads:
+
+```bash
+nextflow run . -profile local,apptainer,test
+nextflow run . -profile local,apptainer,test_tsv
+```
 
 ## Launch directories, images and mounts
 
@@ -309,6 +316,13 @@ Requirements:
 | `--fresa_threads` | FReSa threads per protein (default 10) |
 | `--fresa_timeout_min` | FReSa timeout per protein in minutes (default 100) |
 | `--use_TRS` | Default `true`. With `false`, flexible regions use SRS exclusively and rigid regions stay rigid. |
+| `--place_sidechains` | Default `false`. Set `true` for explicit sidechain placement. This can substantially increase runtime and PDB size. |
+
+For the small example in `input/`:
+
+```bash
+nextflow run . -profile local,apptainer,standard --input_dir input --outdir results_sidechains --place_sidechains true --n_conformers 2 --fresa_threads 1
+```
 
 # Output structure
 
@@ -381,7 +395,7 @@ nextflow clean -f
 
 # Parallelization model
 
-AFFlecto-Nextflow uses two levels of parallelization:
+AFflecto-Nextflow uses two levels of parallelization:
 
 ## Protein-level parallelization
 
@@ -408,11 +422,17 @@ Phase 1 was validated on an Ubuntu 24.04 workstation. The Slurm profile is exper
 
 ---
 
+# License
+
+MIT has been selected for the AFflecto Nextflow workflow code, pending confirmation of the copyright notice. FReSa, external databases, example data and third-party dependencies retain their respective licenses and notices.
+
+---
+
 # Citation
 
-If you use AFFlecto-Nextflow in scientific work, please cite:
+If you use AFflecto-Nextflow in scientific work, please cite:
 
-## AFFlecto
+## AFflecto
 
 Pajkos M., Clerc I., Zanon C., Bernadó P., Cortés J.  
 **AFflecto: A web server to generate conformational ensembles of flexible proteins from AlphaFold models**  

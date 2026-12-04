@@ -1,4 +1,4 @@
-"""Read AFFlecto annotations in their on-disk, one-based coordinate system."""
+"""Read AFflecto annotations in their on-disk, one-based coordinate system."""
 
 
 class InputError(ValueError):
