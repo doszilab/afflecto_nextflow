@@ -424,7 +424,7 @@ Phase 1 was validated on an Ubuntu 24.04 workstation. The Slurm profile is exper
 
 # License
 
-MIT has been selected for the AFflecto Nextflow workflow code, pending confirmation of the copyright notice. FReSa, external databases, example data and third-party dependencies retain their respective licenses and notices.
+The AFflecto Nextflow workflow code is licensed under the [MIT License](LICENSE). Copyright (c) 2026 CNRS. FReSa, external databases, example data and third-party dependencies retain their respective licenses and notices.
 
 ---
 
